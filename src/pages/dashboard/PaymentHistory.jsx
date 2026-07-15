@@ -1,0 +1,4 @@
+import { useEffect, useState } from "react";
+import api from "../../lib/api.js";
+import EmptyState from "../../components/EmptyState.jsx";
+export default function PaymentHistory() { const [items,setItems]=useState([]); useEffect(()=>{api.get("/payments/mine").then(({data})=>setItems(data.payments));},[]); return <><div className="dashboard-title"><span className="eyebrow">Supporter billing</span><h1>Payment history</h1></div><section className="panel">{items.length?<div className="table-wrap"><table><thead><tr><th>Date</th><th>Credits</th><th>Amount</th><th>Status</th></tr></thead><tbody>{items.map(x=><tr key={x._id}><td>{new Date(x.paymentDate).toLocaleString()}</td><td>{x.credits}</td><td>${x.amount}</td><td>{x.status}</td></tr>)}</tbody></table></div>:<EmptyState title="No payments yet" />}</section></>; }
