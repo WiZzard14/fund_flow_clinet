@@ -42,7 +42,7 @@ export default function DashboardLayout() {
         <div><strong>{user.credits} credits</strong><span>{user.role === "creator" ? ` · ${user.creatorBalanceCredits} withdrawable` : ""}</span></div>
         <NotificationBell />
       </header>
-      <main className="dashboard-content"><Outlet /></main>
+      <main className="dashboard-content"><Outlet /></main><footer className="dashboard-footer">FundFlow dashboard · Transparent crowdfunding operations</footer>
     </div>
   </div>;
 }

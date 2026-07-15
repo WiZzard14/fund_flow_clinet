@@ -16,7 +16,7 @@ export default function Navbar() {
         <nav className={open ? "nav-links open" : "nav-links"} onClick={() => setOpen(false)}>
           <NavLink to="/explore">Explore Campaigns</NavLink>
           {user ? <>
-            <NavLink to="/dashboard">Dashboard</NavLink>
+            <NavLink to="/dashboard" className="nav-profile"><img src={user.photoUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(user.displayName)}`} alt="" /><span>Dashboard</span></NavLink>
             <span className="credit-pill">{user.credits} credits</span>
             <button className="link-button" onClick={logout}>Logout</button>
           </> : <>
