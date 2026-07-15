@@ -14,9 +14,26 @@ export default function CampaignDetails() {
   if (!campaign) return <Loading full />;
   const progress = Math.min(100, Math.round((campaign.amountRaised / campaign.fundingGoal) * 100));
   const contribute = async (event) => {
-    event.preventDefault(); const form = new FormData(event.currentTarget);
-    try { await api.post("/contributions", { campaignId: id, amount: Number(form.get("amount")), message: form.get("message") }); await refreshUser(); event.currentTarget.reset(); toast.success("Contribution submitted for review"); }
-    catch (error) { toast.error(apiError(error)); }
+    event.preventDefault();
+
+    const formElement = event.currentTarget;
+    const formData = new FormData(formElement);
+
+    try {
+      await api.post("/contributions", {
+        campaignId: id,
+        amount: Number(formData.get("amount")),
+        message: formData.get("message"),
+      });
+
+      await refreshUser();
+
+      formElement.reset();
+
+      toast.success("Contribution submitted for review");
+    } catch (error) {
+      toast.error(apiError(error));
+    }
   };
   const report = async () => {
     const reason = window.prompt("Why is this campaign suspicious or fraudulent?");
