@@ -1,0 +1,5 @@
+import { useEffect, useState } from "react";
+import api from "../../lib/api.js";
+import StatusBadge from "../../components/StatusBadge.jsx";
+import EmptyState from "../../components/EmptyState.jsx";
+export default function CreatorPaymentHistory(){const[items,setItems]=useState([]);useEffect(()=>{api.get("/withdrawals/mine").then(({data})=>setItems(data.withdrawals));},[]);return <><div className="dashboard-title"><span className="eyebrow">Creator payments</span><h1>Withdrawal payment history</h1></div><section className="panel">{items.length?<div className="table-wrap"><table><thead><tr><th>Requested</th><th>Processed</th><th>Credits</th><th>Amount</th><th>Account</th><th>Status</th></tr></thead><tbody>{items.map(x=><tr key={x._id}><td>{new Date(x.createdAt).toLocaleDateString()}</td><td>{x.processedAt?new Date(x.processedAt).toLocaleDateString():"—"}</td><td>{x.withdrawalCredit}</td><td>${x.withdrawalAmount}</td><td>{x.paymentSystem} · {x.accountNumber}</td><td><StatusBadge value={x.status}/></td></tr>)}</tbody></table></div>:<EmptyState title="No withdrawal history"/>}</section></>}
